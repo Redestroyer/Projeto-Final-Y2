@@ -1,9 +1,52 @@
-/** @type {import('tailwindcss').Config} */
 export default {
-  content: ["app", "components"].map(s => `./src/${s}/**/*.{ts,tsx}`),
+  content: [
+    "./src/app/**/*.{ts,tsx}",
+    "./src/components/**/*.{ts,tsx}",
+    "./src/lib/**/*.{ts,tsx}",
+    "./src/hooks/**/*.{ts,tsx}",
+  ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        navy: {
+          50: '#F0F1F3',
+          100: '#DCE0E5',
+          200: '#B9C1CA',
+          300: '#96A2AF',
+          400: '#738394',
+          500: '#506479',
+          600: '#3D4E5E',
+          700: '#2A3843',
+          800: '#1D2630',
+          900: '#111827',
+          950: '#0A0D14',
+        },
+        orange: {
+          50: '#FFF7ED',
+          100: '#FFEDD5',
+          200: '#FED7AA',
+          300: '#FDBA74',
+          400: '#FB923C',
+          500: '#F97316',
+          600: '#EA580C',
+          700: '#C2410C',
+          800: '#9A340A',
+          900: '#7C2D12',
+          950: '#431407',
+        },
+        'gray-light': '#F3F4F6',
+        white: '#FFFFFF',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        border: '#D1D5DB',
+        green: '#DCFCE7',
+        red: '#FEE2E2',
+        'gray-neutral': '#E5E7EB',
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
 }
-

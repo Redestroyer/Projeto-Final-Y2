@@ -1,10 +1,10 @@
--- CREATE DATABASE GestaoAcademia;
---
--- USE GestaoAcademia;
--- ===============================
--- Não usemos as instruções de criação de banco; apenas de tabelas.
--- Ao usarmos no código, já teremos o banco criado e ligado.
--- Ao usarmos no *workbench*, criemos e liguemos o banco a parte.
+
+
+
+
+
+
+
 
 CREATE TABLE Usuario (
     CPF VARCHAR(14) PRIMARY KEY,
@@ -12,13 +12,13 @@ CREATE TABLE Usuario (
     dataNasc DATE NOT NULL,
     Sexo CHAR(1),
     Email VARCHAR(100) UNIQUE NOT NULL,
-    Senha VARCHAR(8) NOT NULL,
+    Senha VARCHAR(255) NOT NULL,
     Telefone VARCHAR(11)
 );
 
 CREATE TABLE Administrador (
     CPF VARCHAR(14) PRIMARY KEY,
-	FOREIGN KEY (CPF) REFERENCES Usuario(CPF) 
+	FOREIGN KEY (CPF) REFERENCES Usuario(CPF)
 );
 
 CREATE TABLE Professor (
@@ -26,7 +26,7 @@ CREATE TABLE Professor (
     CREF VARCHAR(20) UNIQUE NOT NULL,
     Especialidade VARCHAR(100),
     Ativo BOOLEAN DEFAULT TRUE,
-	FOREIGN KEY (cpf) REFERENCES Usuario(CPF) 
+	FOREIGN KEY (CPF) REFERENCES Usuario(CPF)
 );
 
 CREATE TABLE Plano (
@@ -40,10 +40,10 @@ CREATE TABLE Plano (
 );
 
 CREATE TABLE Aluno (
-   CPF VARCHAR(14) PRIMARY KEY,
+    CPF VARCHAR(14) PRIMARY KEY,
     Ativo BOOLEAN DEFAULT TRUE,
-    CPFProfessor VARCHAR(14), 
-    idPlano INT NOT NULL,     
+    CPFProfessor VARCHAR(14),
+    idPlano INT NOT NULL,
 	FOREIGN KEY (CPF) REFERENCES Usuario(CPF),
 	FOREIGN KEY (CPFProfessor) REFERENCES Professor(CPF),
     FOREIGN KEY (idPlano) REFERENCES Plano(id)
@@ -55,10 +55,11 @@ CREATE TABLE Mensalidade (
     Valor DECIMAL(10, 2) NOT NULL,
     Situacao VARCHAR(30) NOT NULL,
     dataPagamento DATE,
-    CPFAluno VARCHAR(14) NOT NULL, 
-    idPlano INT NOT NULL,         
-    FOREIGN KEY (CPF_aluno) REFERENCES Aluno(CPF),
-    FOREIGN KEY (id_plano) REFERENCES Plano(id)
+    CPFAluno VARCHAR(14) NOT NULL,
+    idPlano INT NOT NULL,
+    paymentMethod VARCHAR(50),
+    FOREIGN KEY (CPFAluno) REFERENCES Aluno(CPF),
+    FOREIGN KEY (idPlano) REFERENCES Plano(id)
 );
 
 CREATE TABLE FichaTreino (
@@ -66,10 +67,10 @@ CREATE TABLE FichaTreino (
     Inicio DATE NOT NULL,
     validade DATE NOT NULL,
     ativa BOOLEAN DEFAULT TRUE,
-    cpf_professor VARCHAR(14) NOT NULL, 
-    cpf_aluno VARCHAR(14) NOT NULL,     
-	FOREIGN KEY (CPF_Professor) REFERENCES Professor(CPF),
-	FOREIGN KEY (CPF_Aluno) REFERENCES Aluno(CPF)
+    cpf_professor VARCHAR(14) NOT NULL,
+    cpf_aluno VARCHAR(14) NOT NULL,
+	FOREIGN KEY (cpf_professor) REFERENCES Professor(CPF),
+	FOREIGN KEY (cpf_aluno) REFERENCES Aluno(CPF)
 );
 
 create table Exercicio (
@@ -90,7 +91,7 @@ create table FichaExercicio (
     cargaKg decimal(6,2),
     primary key(id_ficha, id_exercicio),
     foreign key (id_ficha) references FichaTreino(id),
-    foreign key (id_exercicio) references Exercicio(id),
+    foreign key (id_exercicio) references Exercicio(id)
 );
 
 create table TreinoRealizado (
@@ -98,6 +99,8 @@ create table TreinoRealizado (
     data date not null,
     completo boolean not null default false,
     id_ficha int not null,
+    startTime TIME,
+    endTime TIME,
     foreign key (id_ficha) references FichaTreino(id)
 );
 
@@ -109,5 +112,5 @@ create table RegistroExercicio (
     cargaUsadaKg decimal(6,2),
     primary key(id_treinoRealizado, id_exercicio),
     foreign key (id_treinoRealizado) references TreinoRealizado(id),
-    foreign key (id_exercicio) references Exercicio(id),
+    foreign key (id_exercicio) references Exercicio(id)
 );
