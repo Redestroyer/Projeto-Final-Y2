@@ -11,3 +11,6 @@ continuei o sql e crie as tabelas Aluno, Mensalidade e FichaTreino.
 
 # 2026-11-24
 melhorias do diagrama de classes, entrega 3!
+
+# 2026-11-29
+melhorei o diagrama de classes, crie uma nova branch com o front desenvolvido e fiz alguns ajustes no diagrama logico
