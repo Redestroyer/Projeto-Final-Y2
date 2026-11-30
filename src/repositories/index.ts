@@ -1,8 +1,11 @@
 import type { SQL } from "bun";
 
-type QueryOptions = {
+type Arrayable<T> = T | T[];
+type Delegable<T, A extends unknown[]> = T | ((...args: A) => T);
+
+export type QueryOptions = {
   sql?: SQL;
-  where?: SQL.Query<unknown>;
+  where?: Delegable<Arrayable<SQL.Query<unknown>>, [sql: SQL]>;
   limit?: number;
   offset?: number;
 };
@@ -26,7 +29,10 @@ export function BaseRepository<Blank, Register extends object, DB extends Blank,
       const query: SQL.Query<unknown>[] = [sql`select ${this.fieldList(this.sql)} from ${this.sql(tableName)}`];
       if (options) {
         if (options.where) {
-          query.push(sql`where ${options.where}`);
+          const where = typeof options.where == "function" ? options.where(sql) : options.where;
+          const wheres = where instanceof Array ? where : [where];
+          // `SQL.Query<T>[]` é expandido em uma consulta completa.
+          query.push(sql`where ${wheres.map((pred, i) => sql`${i == 0 ? sql`` : sql`and `}(${pred})`)}`);
         }
         if (options.limit != null || options.offset != null) {
           query.push(sql`limit ${options.limit ?? 128}`);
@@ -65,7 +71,9 @@ export function BaseRepository<Blank, Register extends object, DB extends Blank,
 }
 
 export * from "./Exercicio";
+export * from "./FichaExercicio";
 export * from "./FichaTreino";
 export * from "./Mensalidade";
 export * from "./Plano";
+export * from "./TreinoRealizado";
 export * from "./Usuario";

@@ -36,7 +36,7 @@ export class PlanoRepository extends BaseRepository<PlanoBlank, PlanoRegister, P
 
   public async consultarPorID(id: PlanoDB["id"]): Promise<PlanoDB | null> {
     const query = await this.query<[] | [PlanoRow]>({
-      where: this.sql`id = ${id}`,
+      where: sql => sql`id = ${id}`,
       limit: 1
     });
     if (query.length == 0)

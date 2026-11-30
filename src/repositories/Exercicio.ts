@@ -36,7 +36,7 @@ export class ExercicioRepository extends BaseRepository<ExercicioBlank, Exercici
 
   public async consultarPorID(id: ExercicioDB["id"]): Promise<ExercicioDB | null> {
     const query = await this.query<[] | [ExercicioRow]>({
-      where: this.sql`id = ${id}`,
+      where: sql => sql`id = ${id}`,
       limit: 1,
     });
     if (query.length == 0)

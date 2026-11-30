@@ -117,22 +117,16 @@ class AutenticacaoService {
 
 class UsuarioService {
   +cadastrar(usuario) void
-  +atualizar(usuario) void
-  +buscarPorCpf(cpf) Usuario?
-}
-
-class AlunoService {
   +cadastrarAluno(aluno) void
-  +atualizarAluno(aluno) void
-  +associarProfessor(cpfAluno, cpfProfessor) void
-  +alterarPlano(cpfAluno, idPlano) void
-  +desativarAluno(cpf) void
-}
-
-class ProfessorService {
   +cadastrarProfessor(professor) void
+  +atualizar(usuario) void
+  +atualizarAluno(aluno) void
   +atualizarProfessor(professor) void
-  +listarAlunos(cpfProfessor) Aluno[]
+  +alterarPlano(cpfAluno, idPlano) void
+  +associarProfessorOrientandoAluno(cpfAluno, cpfProfessor) void
+  +listarAlunosOrientadosPorProfessor(cpfProfessor) Aluno[]
+  +buscarPorCpf(cpf) Usuario?
+  +desativarAluno(cpf) void
   +desativarProfessor(cpf) void
 }
 
@@ -174,13 +168,6 @@ class TreinoRealizadoService {
 
 AutenticacaoService ..> Usuario
 UsuarioService ..> Usuario
-
-AlunoService ..> Aluno
-AlunoService ..> Professor
-AlunoService ..> Plano
-
-ProfessorService ..> Professor
-ProfessorService ..> Aluno
 
 PlanoService ..> Plano
 

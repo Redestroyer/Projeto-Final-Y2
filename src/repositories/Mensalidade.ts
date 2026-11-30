@@ -34,19 +34,19 @@ export class MensalidadeRepository extends BaseRepository<MensalidadeBlank, Mens
 
   public async listarPorAluno(aluno: AlunoDB["cpf"]): Promise<MensalidadeDB[]> {
     const query = await this.query({
-      where: this.sql`cpfAluno = ${aluno}`
+      where: sql => sql`cpfAluno = ${aluno}`
     });
     return await this.fromRows(query);
   }
   public async listarPorPlano(plano: PlanoDB["id"]): Promise<MensalidadeDB[]> {
     const query = await this.query({
-      where: this.sql`cpfPlano = ${plano}`
+      where: sql => sql`cpfPlano = ${plano}`
     });
     return await this.fromRows(query);
   }
   public async listarPorSituacao(situacao: SituacaoMensalidade): Promise<MensalidadeDB[]> {
     const query = await this.query({
-      where: this.sql`situacao = ${situacao}`
+      where: sql => sql`situacao = ${situacao}`
     });
     return await this.fromRows(query);
   }

@@ -34,7 +34,7 @@ export class FichaTreinoRepository extends BaseRepository<FichaTreinoBlank, Fich
 
   public async consultarPorID(id: FichaTreinoDB["id"]): Promise<FichaTreinoDB | null> {
     const query = await this.query<[] | [FichaTreinoRow]>({
-      where: this.sql`id = ${id}`,
+      where: sql => sql`id = ${id}`,
       limit: 1,
     });
     if (query.length == 0)
@@ -44,13 +44,13 @@ export class FichaTreinoRepository extends BaseRepository<FichaTreinoBlank, Fich
 
   public async listarPorProfessor(professor: ProfessorDB["cpf"]): Promise<FichaTreinoDB[]> {
     const query = await this.query({
-      where: this.sql`cpfProfessor = ${professor}`
+      where: sql => sql`cpfProfessor = ${professor}`
     });
     return await this.fromRows(query);
   }
   public async listarPorAluno(aluno: AlunoDB["cpf"]): Promise<FichaTreinoDB[]> {
     const query = await this.query({
-      where: this.sql`cpfAluno = ${aluno}`
+      where: sql => sql`cpfAluno = ${aluno}`
     });
     return await this.fromRows(query);
   }

@@ -37,7 +37,10 @@ Terminei o serviço de autenticação e continuei as [ações *React* de autenti
 Iniciei a modularizar a funcionalidade de repositório.
 
 # 2026-11-29
-Mais classes de modelo e repositório.
+Mais classes de modelo e repositório e *commit* do [código fonte do diagrama de classes](/banco/Diagrama.Classe.mmd) no repositório.
+
+# 2026-11-30
+Finalização de classes de modelo e repositório
 
 [diagrama conceitual]: /banco/Diagrama.Conceitual.brM3
 
