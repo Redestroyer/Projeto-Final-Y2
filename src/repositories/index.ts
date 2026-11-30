@@ -21,7 +21,7 @@ export function BaseRepository<Blank, Register extends object, DB extends Blank,
     protected abstract intoIdentifier(sql: SQL, db: DB): Promise<SQL.Query<unknown>>;
     protected abstract fieldList(sql: SQL): Promise<SQL.Query<unknown>>;
 
-    protected query<Q>(options?: QueryOptions): SQL.Query<Q> {
+    protected query<Q = Row[]>(options?: QueryOptions): SQL.Query<Q> {
       const sql = options?.sql ?? this.sql;
       const query: SQL.Query<unknown>[] = [sql`select ${this.fieldList(this.sql)} from ${this.sql(tableName)}`];
       if (options) {
@@ -66,5 +66,6 @@ export function BaseRepository<Blank, Register extends object, DB extends Blank,
 
 export * from "./Exercicio";
 export * from "./FichaTreino";
+export * from "./Mensalidade";
 export * from "./Plano";
 export * from "./Usuario";

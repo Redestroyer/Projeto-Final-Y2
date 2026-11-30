@@ -1,0 +1,202 @@
+classDiagram
+direction TB
+
+class Usuario {
+  +String cpf
+  +String nome
+  +Date dataNasc
+  +Char sexo
+  +String email
+  +String senha
+  +String telefone
+}
+
+class Administrador {
+  
+}
+
+class Professor {
+  +String cref
+  +String especialidade
+  +Boolean ativo
+}
+
+class Aluno {
+  +Boolean ativo
+  +String cpfProfessor
+  +Int idPlano
+}
+
+class Plano {
+  +Int id
+  +String nome
+  +Int duracaoMeses
+  +Decimal valor
+  +Int diaVencimento
+  +String cobranca
+  +Boolean ativo
+}
+
+class Mensalidade {
+  +Int id
+  +Date vencimento
+  +Decimal valor
+  +String situacao
+  +Date? dataPagamento
+  +String cpfAluno
+  +Int idPlano
+}
+
+class FichaTreino {
+  +Int id
+  +Date inicio
+  +Date validade
+  +Boolean ativa
+  +String cpfProfessor
+  +String cpfAluno
+}
+
+class Exercicio {
+  +Int id
+  +String nome
+  +String grupoMuscular
+  +String? equipamento
+  +String? nivel
+  +String? descricaoExecucao
+}
+
+class FichaExercicio {
+  +Int idFicha
+  +Int idExercicio
+  +Int series
+  +String repeticoes
+  +Decimal? cargaKg
+}
+
+class TreinoRealizado {
+  +Int id
+  +Date data
+  +Boolean completo
+  +Int idFicha
+}
+
+class RegistroExercicio {
+  +Int idTreinoRealizado
+  +Int idExercicio
+  +Int series
+  +String repeticoes
+  +Decimal? cargaUsadaKg
+}
+
+Usuario <|-- Administrador
+Usuario <|-- Professor
+Usuario <|-- Aluno
+
+
+Professor "0..1" -- "0..*" Aluno : acompanha
+Plano "1" -- "0..*" Aluno : contratado
+Aluno "1" -- "0..*" Mensalidade : possui
+Plano "1" -- "0..*" Mensalidade : referencia
+
+Professor "1" -- "0..*" FichaTreino : elabora
+Aluno "1" -- "0..*" FichaTreino : recebe
+
+FichaTreino "1" -- "0.." FichaExercicio : contem
+Exercicio "1" -- "0..*" FichaExercicio : utilizado
+
+FichaTreino "1" -- "0..*" TreinoRealizado : origina
+TreinoRealizado "1" -- "0.." RegistroExercicio : possui
+Exercicio "1" -- "0..*" RegistroExercicio : registrado
+
+
+class AutenticacaoService {
+  +autenticar(cpf, senha) Usuario?
+  +gerarFicha(usuario) JWT
+  +verificarFicha(jwt) Usuario?
+}
+
+class UsuarioService {
+  +cadastrar(usuario) void
+  +atualizar(usuario) void
+  +buscarPorCpf(cpf) Usuario?
+}
+
+class AlunoService {
+  +cadastrarAluno(aluno) void
+  +atualizarAluno(aluno) void
+  +associarProfessor(cpfAluno, cpfProfessor) void
+  +alterarPlano(cpfAluno, idPlano) void
+  +desativarAluno(cpf) void
+}
+
+class ProfessorService {
+  +cadastrarProfessor(professor) void
+  +atualizarProfessor(professor) void
+  +listarAlunos(cpfProfessor) Aluno[]
+  +desativarProfessor(cpf) void
+}
+
+class PlanoService {
+  +cadastrarPlano(plano) void
+  +atualizarPlano(plano) void
+  +listarPlanosAtivos() Plano[]
+  +desativarPlano(id) void
+}
+
+class MensalidadeService {
+  +gerarMensalidade(aluno) Mensalidade
+  +registrarPagamento(id, data) void
+  +listarPorAluno(cpfAluno) Mensalidade[]
+}
+
+class ExercicioService {
+  +cadastrarExercicio(exercicio) void
+  +atualizarExercicio(exercicio) void
+  +listarExercicios() Exercicio[]
+  +removerExercicio(id) void
+}
+
+class FichaTreinoService {
+  +criarFicha(professor, aluno) FichaTreino
+  +adicionarExercicio(idFicha, idExercicio, series, repeticoes, carga) void
+  +removerExercicio(idFicha, idExercicio) void
+  +listarPorAluno(cpfAluno) FichaTreino[]
+  +listarPorProfessor(cpfProfessor) FichaTreino[]
+}
+
+class TreinoRealizadoService {
+  +registrarTreino(idFicha, data) TreinoRealizado
+  +registrarExercicio(idTreino, idExercicio, series, repeticoes, carga) void
+  +finalizarTreino(id) void
+  +consultarHistorico(cpfAluno) TreinoRealizado[]
+}
+
+
+AutenticacaoService ..> Usuario
+UsuarioService ..> Usuario
+
+AlunoService ..> Aluno
+AlunoService ..> Professor
+AlunoService ..> Plano
+
+ProfessorService ..> Professor
+ProfessorService ..> Aluno
+
+PlanoService ..> Plano
+
+MensalidadeService ..> Mensalidade
+MensalidadeService ..> Aluno
+MensalidadeService ..> Plano
+
+ExercicioService ..> Exercicio
+
+FichaTreinoService ..> FichaTreino
+FichaTreinoService ..> FichaExercicio
+FichaTreinoService ..> Exercicio
+FichaTreinoService ..> Professor
+FichaTreinoService ..> Aluno
+
+TreinoRealizadoService ..> TreinoRealizado
+TreinoRealizadoService ..> RegistroExercicio
+TreinoRealizadoService ..> FichaTreino
+TreinoRealizadoService ..> Exercicio

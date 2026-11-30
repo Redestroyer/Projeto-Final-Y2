@@ -36,6 +36,9 @@ Terminei o serviço de autenticação e continuei as [ações *React* de autenti
 # 2026-11-27
 Iniciei a modularizar a funcionalidade de repositório.
 
+# 2026-11-29
+Mais classes de modelo e repositório.
+
 [diagrama conceitual]: /banco/Diagrama.Conceitual.brM3
 
 [`banco.sql`]: /banco/sql/banco.sql

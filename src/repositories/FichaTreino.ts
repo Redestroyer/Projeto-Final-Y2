@@ -1,6 +1,14 @@
-import { FichaTreinoBlank, FichaTreinoDB } from "@/models";
+import { AlunoDB, FichaTreinoBlank, FichaTreinoDB, ProfessorDB } from "@/models";
 import type { SQL } from "bun";
+import { BaseRepository } from ".";
 
+type FichaTreinoRegister = {
+  inicio: Date;
+  validade: Date;
+  ativa: boolean;
+  cpfProfessor: string;
+  cpfAluno: string;
+};
 type FichaTreinoRow = {
   id: number;
   inicio: Date;
@@ -9,47 +17,41 @@ type FichaTreinoRow = {
   cpfProfessor: string;
   cpfAluno: string;
 };
-export class FichaTreinoRepository {
-  static readonly tabela = "FichaTreino";
-  readonly tabelaFragment;
-  readonly camposFragment;
-
-  constructor(
-    public readonly sql: SQL
-  ) {
-    this.tabelaFragment = sql(FichaTreinoRepository.tabela);
-    this.camposFragment = sql`id, inicio, validade, ativa, cpfProfessor, cpfAluno`;
-  }
-
-  private async fromRow(row: FichaTreinoRow): Promise<FichaTreinoDB> {
+export class FichaTreinoRepository extends BaseRepository<FichaTreinoBlank, FichaTreinoRegister, FichaTreinoDB, FichaTreinoRow>("FichaTreino") {
+  protected async fromRow(row: FichaTreinoRow): Promise<FichaTreinoDB> {
     return new FichaTreinoDB(row);
   }
-  private async fromRows(rows: FichaTreinoRow[]): Promise<FichaTreinoDB[]> {
-    return await Promise.all(rows.map(this.fromRow));
-  }
-
-  private async intoRegister(data: FichaTreinoBlank) {
+  protected async intoRegister(data: FichaTreinoBlank) {
     const { inicio, validade, ativa, cpfProfessor, cpfAluno } = data;
     return { inicio, validade, ativa, cpfProfessor, cpfAluno };
   }
+  protected async fieldList(sql: SQL): Promise<SQL.Query<unknown>> {
+    return sql`id, inicio, validade, ativa, cpfProfessor, cpfAluno`;
+  }
+  protected async intoIdentifier(sql: SQL, db: FichaTreinoDB): Promise<SQL.Query<unknown>> {
+    return sql`id = ${db.id}`;
+  }
 
-  public async listarTodos(q?: { limite?: number; deslocamento?: number }): Promise<FichaTreinoDB[]> {
-    const limite = q?.limite ?? 128;
-    const deslocamento = q?.limite ?? 0;
+  public async consultarPorID(id: FichaTreinoDB["id"]): Promise<FichaTreinoDB | null> {
+    const query = await this.query<[] | [FichaTreinoRow]>({
+      where: this.sql`id = ${id}`,
+      limit: 1,
+    });
+    if (query.length == 0)
+      return null;
+    return await this.fromRow(query[0]);
+  }
 
-    const query = await this.sql<FichaTreinoRow[]>`select ${this.camposFragment} from ${this.tabelaFragment} limit ${limite} offset ${deslocamento};`;
+  public async listarPorProfessor(professor: ProfessorDB["cpf"]): Promise<FichaTreinoDB[]> {
+    const query = await this.query({
+      where: this.sql`cpfProfessor = ${professor}`
+    });
     return await this.fromRows(query);
   }
-
-  public async cadastrar(...dados: FichaTreinoBlank[]): Promise<FichaTreinoDB[]> {
-    const register = await Promise.all(dados.map(this.intoRegister));
-    const query = await this.sql<{}>`insert into ${this.tabelaFragment} ${this.sql(register)};`;
-    const deslocamento = query.lastInsertRowid as number;
-    return await this.listarTodos({ limite: register.length, deslocamento });
-  }
-
-  public async atualizar(exercicio: FichaTreinoDB): Promise<boolean> {
-    const register = await this.intoRegister(exercicio);
-    return await this.sql`update ${this.tabelaFragment} set ${this.sql(register)} where id = ${exercicio.id}`.then(_=>true,_=>false);
+  public async listarPorAluno(aluno: AlunoDB["cpf"]): Promise<FichaTreinoDB[]> {
+    const query = await this.query({
+      where: this.sql`cpfAluno = ${aluno}`
+    });
+    return await this.fromRows(query);
   }
 }
