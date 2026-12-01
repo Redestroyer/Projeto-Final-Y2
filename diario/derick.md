@@ -42,6 +42,9 @@ Mais classes de modelo e repositório e *commit* do [código fonte do diagrama d
 # 2026-11-30
 Finalização de classes de modelo e repositório
 
+# 2026-12-01
+Continuação de serviços e refinação de repositórios.
+
 [diagrama conceitual]: /banco/Diagrama.Conceitual.brM3
 
 [`banco.sql`]: /banco/sql/banco.sql

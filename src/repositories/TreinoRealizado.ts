@@ -29,7 +29,7 @@ export class TreinoRealizadoRepository extends BaseRepository<TreinoRealizadoBla
   }
 
   public async consultarPorID(id: TreinoRealizadoDB["id"]): Promise<TreinoRealizadoDB | null> {
-    const query = await this.query<[] | [TreinoRealizadoRow]>({
+    const query = await this.select<[] | [TreinoRealizadoRow]>({
       where: sql => sql`id = ${id}`,
       limit: 1
     });
@@ -39,7 +39,7 @@ export class TreinoRealizadoRepository extends BaseRepository<TreinoRealizadoBla
   }
 
   public async listarPorFicha(ficha: FichaTreinoDB["id"]): Promise<TreinoRealizadoDB[]> {
-    const query = await this.query({
+    const query = await this.select({
       where: sql => sql`idFicha = ${ficha}`
     });
     return await this.fromRows(query);

@@ -34,7 +34,7 @@ export class FichaExercicioRepository extends BaseRepository<FichaExercicioBlank
   public async consultar(ficha: FichaTreinoDB | FichaExercicioDB["idFicha"], exercicio: ExercicioDB | FichaExercicioDB["idExercicio"]): Promise<FichaExercicioDB | null> {
     if (typeof ficha == "object") ficha = ficha.id;
     if (typeof exercicio == "object") exercicio = exercicio.id;
-    const query = await this.query<[] | [FichaExercicioRow]>({
+    const query = await this.select<[] | [FichaExercicioRow]>({
       where: sql => [sql`idFicha = ${ficha satisfies number}`, sql`idExercicio = ${exercicio satisfies number}`],
       limit: 1,
     });
@@ -43,11 +43,27 @@ export class FichaExercicioRepository extends BaseRepository<FichaExercicioBlank
     return await this.fromRow(query[0]);
   }
 
-  public async consultarPorFicha(ficha: FichaTreinoDB | FichaExercicioDB["idFicha"]): Promise<FichaExercicioDB[]> {
+  public async listarPorFicha(ficha: FichaTreinoDB | FichaExercicioDB["idFicha"]): Promise<FichaExercicioDB[]> {
     if (typeof ficha == "object") ficha = ficha.id;
-    const query = await this.query({
+    const query = await this.select({
       where: sql => sql`idFicha = ${ficha}`
     });
     return await this.fromRows(query);
+  }
+
+  public remover(fichaExercicio: FichaExercicioDB): Promise<boolean>;
+  public remover(ficha: FichaTreinoDB | FichaExercicioDB["idFicha"], exercicio: ExercicioDB | FichaExercicioDB["idExercicio"]): Promise<boolean>;
+  public async remover(...args:
+    [fichaExercicio: FichaExercicioDB] |
+    [ficha: FichaTreinoDB | FichaExercicioDB["idFicha"], exercicio: ExercicioDB | FichaExercicioDB["idExercicio"]]
+  ): Promise<boolean> {
+    const [idFicha, idExercicio] = args.length == 2
+      ? args.map(e => typeof e == "number" ? e : e.id)
+      : [args[0].idFicha, args[0].idExercicio];
+    const result = await this.delete({
+      where: sql => [sql`idFicha = ${idFicha}`, sql`idExercicio = ${idExercicio}`],
+      limit: 1
+    });
+    return result.affectedRows != 0;
   }
 }

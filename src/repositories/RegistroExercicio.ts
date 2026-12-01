@@ -35,7 +35,7 @@ export class RegistroExercicioRepository extends BaseRepository<RegistroExercici
   public async consultar(treino: TreinoRealizadoDB | RegistroExercicioDB["idTreinoRealizado"], exercicio: ExercicioDB | RegistroExercicioDB["idExercicio"]): Promise<RegistroExercicioDB | null> {
     if (typeof treino == "object") treino = treino.id;
     if (typeof exercicio == "object") exercicio = exercicio.id;
-    const query = await this.query<[] | [RegistroExercicioRow]>({
+    const query = await this.select<[] | [RegistroExercicioRow]>({
       where: sql => [sql`idTreinoRealizado = ${treino satisfies number}`, sql`idExercicio = ${exercicio satisfies number}`],
       limit: 1,
     });
@@ -46,7 +46,7 @@ export class RegistroExercicioRepository extends BaseRepository<RegistroExercici
 
   public async consultarPorFicha(treino: TreinoRealizadoDB | RegistroExercicioDB["idTreinoRealizado"]): Promise<RegistroExercicioDB[]> {
     if (typeof treino == "object") treino = treino.id;
-    const query = await this.query({
+    const query = await this.select({
       where: sql => sql`idTreinoRealizado = ${treino}`
     });
     return await this.fromRows(query);
